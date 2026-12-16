@@ -1,0 +1,85 @@
+{
+  "check": false,
+  "trust_remote_code": true,
+  "steps": 4,
+  "seed": 1101,
+  "height": 256,
+  "width": 448,
+  "sampler": null,
+  "order": null,
+  "warmup": 1,
+  "repeats": 3,
+  "worker": null,
+  "prompt": "A little paper boat drifts on a pond in the rain. Soft water sounds.",
+  "orders": [
+    "AB",
+    "BA"
+  ],
+  "cases": [
+    [
+      "euler",
+      "euler",
+      4,
+      []
+    ],
+    [
+      "heun",
+      "heun",
+      4,
+      []
+    ],
+    [
+      "euler_limited_ram",
+      "euler",
+      6,
+      [
+        "ram"
+      ]
+    ],
+    [
+      "euler_limited_gpu",
+      "euler",
+      6,
+      [
+        "gpu"
+      ]
+    ],
+    [
+      "euler_limited_ram_gpu",
+      "euler",
+      6,
+      [
+        "ram",
+        "gpu"
+      ]
+    ]
+  ],
+  "versions": {
+    "A": {
+      "commit": "f6e0087788a977e906200deb77e2605f5a9ca5d1",
+      "sha256": {
+        "vllm_omni/diffusion/models/minimax_h3/denoise_loop.py": "342b86089269147640cdbda57752eb9399d7ba5fd3e0bb558cf4babd0aa4067e",
+        "vllm_omni/diffusion/models/minimax_h3/file_backed_offload.py": "902c4d2f6d6e5a8b028691ef7efa6cffc535b79e0ba6a1587b1b829ee41bd8ea",
+        "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py": "8ecce9f7f96403cd4e64241397bbbd4de45251ac6a72432633dadeeffc3d35c7"
+      }
+    },
+    "B": {
+      "commit": "31ef5e39d7656621549fbf8a530cd94b26d7aa85",
+      "sha256": {
+        "vllm_omni/diffusion/models/minimax_h3/denoise_loop.py": "7c0aee1c7b6300dde39888cf6ea97e61b5bf78b9c17457b93d799bf303e6a7ff",
+        "vllm_omni/diffusion/models/minimax_h3/file_backed_offload.py": "b17d52ccc45a41478c5145db863b6e1406849758aee75458f52a8f9301ab4ced",
+        "vllm_omni/diffusion/models/minimax_h3/pipeline_minimax_h3.py": "9304bdbd105c6ce61b67f181076713fe3e0b51c42f8f879fbb55e29d04c836e1",
+        "vllm_omni/diffusion/offloader/block_cache.py": "6ddaf9f41f61a692c65f92895741a36325b360bd8d00be5e893ceeac8422fb4b",
+        "vllm_omni/diffusion/offloader/block_cache_planner.py": "7295f60023fb1ec50e223975959fcf3e55524f589a8100a27d090da48d4ef7dc"
+      }
+    }
+  },
+  "pressure": {
+    "mode": "cache_headroom_cap",
+    "steps": [
+      2,
+      3
+    ],
+    "bytes": 268435456
+  }
+}
